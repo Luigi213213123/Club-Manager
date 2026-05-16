@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Manager - Gerenciador de Futebol</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen active">
+            <div class="loading-content">
+                <div class="loader"></div>
+                <h1>Club Manager</h1>
+                <p>Carregando...</p>
+            </div>
+        </div>
+
+        <!-- Main Game Container -->
+        <div id="game-container" class="game-container hidden">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 class="game-title">⚽ Club Manager</h1>
+                    <div class="season-info">
+                        <span class="season-badge">Temporada <span id="current-season">2024/25</span></span>
+                        <span class="week-badge">Rodada <span id="current-week">1</span></span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="player-club-info">
+                        <img id="club-crest" src="" alt="" class="club-crest">
+                        <div class="club-details">
+                            <h2 id="club-name">Selecionar Clube</h2>
+                            <p id="club-league"></p>
+                        </div>
+                    </div>
+                    <div class="finance-info">
+                        <div class="finance-item">
+                            <span class="label">Orçamento</span>
+                            <span id="budget" class="value">€0</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation Tabs -->
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </button>
+                <button class="nav-btn" data-tab="squad">
+                    <span class="icon">👥</span>
+                    Elenco
+                </button>
+                <button class="nav-btn" data-tab="fixtures">
+                    <span class="icon">📅</span>
+                    Calendário
+                </button>
+                <button class="nav-btn" data-tab="league">
+                    <span class="icon">🏆</span>
+                    Liga
+                </button>
+                <button class="nav-btn" data-tab="transfers">
+                    <span class="icon">🔄</span>
+                    Mercado
+                </button>
+                <button class="nav-btn" data-tab="champions">
+                    <span class="icon">👑</span>
+                    Champions
+                </button>
+                <button class="nav-btn" data-tab="settings">
+                    <span class="icon">⚙️</span>
+                    Configurações
+                </button>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Club Selection Screen -->
+                <section id="club-selection" class="screen screen-active">
+                    <div class="selection-container">
+                        <h2>Escolha seu Clube</h2>
+                        <div class="league-filter">
+                            <button class="filter-btn active" data-league="all">Todas as Ligas</button>
+                            <button class="filter-btn" data-league="premier">Premier League</button>
+                            <button class="filter-btn" data-league="laliga">La Liga</button>
+                            <button class="filter-btn" data-league="seriea">Serie A</button>
+                            <button class="filter-btn" data-league="bundesliga">Bundesliga</button>
+                            <button class="filter-btn" data-league="ligue1">Ligue 1</button>
+                            <button class="filter-btn" data-league="liga-portugal">Liga Portugal</button>
+                            <button class="filter-btn" data-league="eredivisie">Eredivisie</button>
+                        </div>
+                        <div id="clubs-grid" class="clubs-grid"></div>
+                    </div>
+                </section>
+
+                <!-- Dashboard Tab -->
+                <section id="dashboard-tab" class="screen">
+                    <div class="dashboard-grid">
+                        <!-- Quick Stats -->
+                        <div class="dashboard-card stats-card">
+                            <h3>Estatísticas da Temporada</h3>
+                            <div class="stats-content">
+                                <div class="stat-item">
+                                    <span class="stat-label">Posição</span>
+                                    <span id="current-position" class="stat-value">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Pontos</span>
+                                    <span id="current-points" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Vitórias</span>
+                                    <span id="current-wins" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Empates</span>
+                                    <span id="current-draws" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Derrotas</span>
+                                    <span id="current-losses" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Saldo de Gols</span>
+                                    <span id="current-gd" class="stat-value">+0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Matches -->
+                        <div class="dashboard-card recent-matches-card">
+                            <h3>Últimas Partidas</h3>
+                            <div id="recent-matches" class="recent-matches-list"></div>
+                        </div>
+
+                        <!-- Next Match -->
+                        <div class="dashboard-card next-match-card">
+                            <h3>Próximo Confronto</h3>
+                            <div id="next-match" class="next-match-info"></div>
+                            <button class="btn-primary" id="simulate-match-btn">Simular Partida</button>
+                        </div>
+
+                        <!-- Squad Overview -->
+                        <div class="dashboard-card squad-card">
+                            <h3>Resumo do Elenco</h3>
+                            <div class="squad-overview">
+                                <div class="squad-stat">
+                                    <span class="label">Overall Médio</span>
+                                    <span id="squad-overall" class="value">-</span>
+                                </div>
+                                <div class="squad-stat">
+                                    <span class="label">Idade Média</span>
+                                    <span id="squad-age" class="value">-</span>
+                                </div>
+                                <div class="squad-stat">
+                                    <span class="label">Valor Total</span>
+                                    <span id="squad-value" class="value">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Squad Tab -->
+                <section id="squad-tab" class="screen">
+                    <div class="squad-container">
+                        <div class="squad-controls">
+                            <input type="text" id="squad-search" placeholder="Buscar jogador..." class="search-input">
+                            <select id="squad-filter" class="filter-select">
+                                <option value="all">Todos</option>
+                                <option value="goalkeeper">Goleiros</option>
+                                <option value="defender">Defensores</option>
+                                <option value="midfielder">Meio-campistas</option>
+                                <option value="forward">Atacantes</option>
+                            </select>
+                        </div>
+                        <div id="squad-list" class="squad-list"></div>
+                    </div>
+                </section>
+
+                <!-- Fixtures Tab -->
+                <section id="fixtures-tab" class="screen">
+                    <div class="fixtures-container">
+                        <div class="fixtures-filter">
+                            <button class="filter-btn active" data-filter="league">Liga</button>
+                            <button class="filter-btn" data-filter="champions">Champions League</button>
+                            <button class="filter-btn" data-filter="all">Todos</button>
+                        </div>
+                        <div id="fixtures-list" class="fixtures-list"></div>
+                    </div>
+                </section>
+
+                <!-- League Tab -->
+                <section id="league-tab" class="screen">
+                    <div class="league-container">
+                        <h3 id="league-name">Classificação da Liga</h3>
+                        <table id="league-table" class="league-table"></table>
+                    </div>
+                </section>
+
+                <!-- Transfers Tab -->
+                <section id="transfers-tab" class="screen">
+                    <div class="transfers-container">
+                        <div class="transfer-sections">
+                            <div class="transfer-section">
+                                <h3>Possíveis Contratações</h3>
+                                <div id="transfer-targets" class="transfer-list"></div>
+                            </div>
+                            <div class="transfer-section">
+                                <h3>Jogadores à Venda</h3>
+                                <div id="players-for-sale" class="transfer-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Champions Tab -->
+                <section id="champions-tab" class="screen">
+                    <div class="champions-container">
+                        <div class="champions-tabs">
+                            <button class="champions-tab-btn active" data-stage="groups">Fase de Grupos</button>
+                            <button class="champions-tab-btn" data-stage="knockout">Mata-mata</button>
+                            <button class="champions-tab-btn" data-stage="results">Resultados</button>
+                        </div>
+                        <div id="champions-content" class="champions-content"></div>
+                    </div>
+                </section>
+
+                <!-- Settings Tab -->
+                <section id="settings-tab" class="screen">
+                    <div class="settings-container">
+                        <div class="settings-section">
+                            <h3>Opções do Jogo</h3>
+                            <label class="setting-item">
+                                <input type="checkbox" id="animations-toggle" checked>
+                                <span>Ativar Animações</span>
+                            </label>
+                            <label class="setting-item">
+                                <input type="checkbox" id="sound-toggle" checked>
+                                <span>Som Ligado</span>
+                            </label>
+                            <label class="setting-item">
+                                <input type="checkbox" id="auto-save-toggle" checked>
+                                <span>Salvar Automaticamente</span>
+                            </label>
+                        </div>
+                        <div class="settings-section">
+                            <h3>Jogo</h3>
+                            <button class="btn-secondary" id="new-game-btn">Nova Partida</button>
+                            <button class="btn-secondary" id="save-game-btn">Salvar Jogo</button>
+                            <button class="btn-secondary" id="load-game-btn">Carregar Jogo</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Player Detail Modal -->
+    <div id="player-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="player-detail" id="player-detail-content"></div>
+        </div>
+    </div>
+
+    <!-- Match Result Modal -->
+    <div id="match-result-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="match-result" id="match-result-content"></div>
+        </div>
+    </div>
+
+    <!-- Script Imports -->
+    <script src="js/data/clubs.js"></script>
+    <script src="js/data/players.js"></script>
+    <script src="js/models/Player.js"></script>
+    <script src="js/models/Club.js"></script>
+    <script src="js/models/Match.js"></script>
+    <script src="js/models/Season.js"></script>
+    <script src="js/models/League.js"></script>
+    <script src="js/models/ChampionsLeague.js"></script>
+    <script src="js/engine/SimulationEngine.js"></script>
+    <script src="js/engine/TransferEngine.js"></script>
+    <script src="js/ui/UIManager.js"></script>
+    <script src="js/ui/ModalManager.js"></script>
+    <script src="js/GameManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
